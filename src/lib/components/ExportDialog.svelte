@@ -85,7 +85,7 @@
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: rgba(0, 0, 0, 0.55);
+    color: var(--thud-foreground-muted);
   }
 
   label {
