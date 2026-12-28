@@ -76,7 +76,7 @@
   fieldset {
     margin: 0 0 0.75rem;
     padding: 0.5rem 0.75rem;
-    border: 1px solid rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--thud-bordercolor-divider);
     border-radius: var(--thud-radius-md);
   }
 

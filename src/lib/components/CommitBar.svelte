@@ -112,7 +112,7 @@
     transform: translateX(-50%);
     border-radius: var(--bar-radius);
     background: rgba(255, 255, 255, 0.96);
-    border: var(--bar-border) solid rgba(0, 0, 0, 0.12);
+    border: var(--bar-border) solid var(--thud-bordercolor-divider);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
   }
 
@@ -147,7 +147,7 @@
     display: inline-flex;
     gap: 2px;
     padding: var(--options-padding);
-    border: var(--options-border) solid var(--border-strong);
+    border: var(--options-border) solid var(--thud-bordercolor-control);
     border-radius: var(--options-radius);
     background: rgba(0, 0, 0, 0.05);
   }
