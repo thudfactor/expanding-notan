@@ -275,7 +275,7 @@
     margin: 0;
     padding: 0.5rem 0.75rem;
     transform: translateX(-50%);
-    border-radius: 0.375rem;
+    border-radius: var(--thud-radius-sm);
     background: rgba(17, 17, 17, 0.85);
     color: #fff;
     font-size: 0.875rem;

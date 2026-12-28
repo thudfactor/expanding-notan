@@ -77,7 +77,7 @@
     margin: 0 0 0.75rem;
     padding: 0.5rem 0.75rem;
     border: 1px solid rgba(0, 0, 0, 0.15);
-    border-radius: 0.375rem;
+    border-radius: var(--thud-radius-md);
   }
 
   legend {

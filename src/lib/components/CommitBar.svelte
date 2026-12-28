@@ -98,18 +98,27 @@
 
 <style>
   .commitbar {
+    --bar-radius: var(--thud-radius-md);
+    --bar-padding: 0.375rem;
+    --bar-border: 1px;
+
     position: absolute;
     bottom: 1rem;
     left: 50%;
     display: flex;
     align-items: center;
     gap: 0.375rem;
-    padding: 0.375rem;
+    padding: var(--bar-padding);
     transform: translateX(-50%);
-    border-radius: 0.5rem;
+    border-radius: var(--bar-radius);
     background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(0, 0, 0, 0.12);
+    border: var(--bar-border) solid rgba(0, 0, 0, 0.12);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  }
+
+  /* The buttons follow the bar's corners. */
+  .commitbar .btn {
+    border-radius: max(0px, var(--bar-radius) - var(--bar-padding) - var(--bar-border));
   }
 
   .commitbar__label {
@@ -131,11 +140,15 @@
   }
 
   .piece__options {
+    --options-radius: var(--thud-radius-sm);
+    --options-padding: 2px;
+    --options-border: 1px;
+
     display: inline-flex;
     gap: 2px;
-    padding: 2px;
-    border: 1px solid var(--border-strong);
-    border-radius: 0.375rem;
+    padding: var(--options-padding);
+    border: var(--options-border) solid var(--border-strong);
+    border-radius: var(--options-radius);
     background: rgba(0, 0, 0, 0.05);
   }
 
@@ -157,7 +170,7 @@
   .piece__face {
     min-width: 3.25rem;
     padding: 0.25rem 0.5rem;
-    border-radius: 0.25rem;
+    border-radius: max(0px, var(--options-radius) - var(--options-padding) - var(--options-border));
     font-size: 0.8125rem;
     text-align: center;
     pointer-events: none;
