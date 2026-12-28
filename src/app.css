@@ -1,5 +1,6 @@
-/* Corner radii and border colors come from the shared design system, thudsystem.
-   The other colors, type and spacing here are still this app's own. */
+/* Corner radii, border colors, muted text and danger come from the shared design
+   system, thudsystem. The other colors, type and spacing here are still this app's
+   own. */
 @import 'thudsystem/tokens.css';
 
 :root {
@@ -8,7 +9,6 @@
   --surface: #ffffff;
   --ink: #1a1a1a;
   --accent: #2563eb;
-  --danger: #b91c1c;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -71,7 +71,7 @@ body {
 }
 
 .app__footer a {
-  color: #4b5563;
+  color: var(--thud-foreground-muted);
   text-decoration: none;
 }
 
@@ -129,12 +129,12 @@ body {
 
 .btn--danger {
   border-color: transparent;
-  background: var(--danger);
-  color: #fff;
+  background: var(--thud-danger);
+  color: var(--thud-background);
 }
 
 .btn--danger:hover:not(:disabled) {
-  background: var(--danger);
+  background: var(--thud-danger);
   filter: brightness(1.08);
 }
 

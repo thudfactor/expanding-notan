@@ -125,7 +125,7 @@
     padding: 0 0.5rem;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: rgba(0, 0, 0, 0.6);
+    color: var(--thud-foreground-muted);
   }
 
   /* Piece chooser: a segmented radio group, not action buttons, so the state
