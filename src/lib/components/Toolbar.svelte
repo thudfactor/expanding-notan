@@ -20,12 +20,12 @@
 </script>
 
 <div class="toolbar" role="toolbar" aria-label="Edit actions">
-  <button type="button" class="btn" disabled={!canUndo()} onclick={undo}>Undo</button>
-  <button type="button" class="btn" disabled={!canRedo()} onclick={redo}>Redo</button>
-  <button type="button" class="btn" aria-pressed={getSeamVisible()} onclick={toggleSeams}>Seams</button>
-  <button type="button" class="btn" onclick={() => (exportOpen = true)}>Export</button>
-  <button type="button" class="btn" onclick={() => (confirmNew = true)}>New project</button>
-  <button type="button" class="btn" onclick={() => (helpOpen = true)}>Help</button>
+  <button type="button" class="thud-button" data-size="small" aria-disabled={!canUndo()} onclick={undo}>Undo</button>
+  <button type="button" class="thud-button" data-size="small" aria-disabled={!canRedo()} onclick={redo}>Redo</button>
+  <button type="button" class="thud-button" data-size="small" aria-pressed={getSeamVisible()} onclick={toggleSeams}>Seams</button>
+  <button type="button" class="thud-button" data-size="small" onclick={() => (exportOpen = true)}>Export</button>
+  <button type="button" class="thud-button" data-size="small" onclick={() => (confirmNew = true)}>New project</button>
+  <button type="button" class="thud-button" data-size="small" onclick={() => (helpOpen = true)}>Help</button>
 </div>
 
 <ConfirmDialog
@@ -43,6 +43,7 @@
 <style>
   .toolbar {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.375rem;
     margin-left: auto;
   }

@@ -18,7 +18,7 @@
 <dialog bind:this={dialog} aria-labelledby="help-title" oncancel={() => (open = false)}>
   <header>
     <h2 id="help-title">Getting Started</h2>
-    <button type="button" class="btn btn--lg" onclick={() => (open = false)}>Close</button>
+    <button type="button" class="thud-button" data-size="small" onclick={() => (open = false)}>Close</button>
   </header>
 
   <p>

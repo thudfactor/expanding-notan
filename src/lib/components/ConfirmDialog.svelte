@@ -31,8 +31,8 @@
   <h2 id="confirm-title">{title}</h2>
   <p>{message}</p>
   <div class="actions">
-    <button type="button" class="btn btn--lg" onclick={() => (open = false)}>Cancel</button>
-    <button type="button" class="btn btn--lg btn--danger" onclick={confirm}>{confirmLabel}</button>
+    <button type="button" class="thud-button" data-size="small" onclick={() => (open = false)}>Cancel</button>
+    <button type="button" class="thud-button" data-size="small" data-variant="primary" data-tone="danger" onclick={confirm}>{confirmLabel}</button>
   </div>
 </dialog>
 
