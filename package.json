@@ -22,7 +22,7 @@
     "playwright": "^1.64.1",
     "svelte": "^5.57.2",
     "svelte-check": "^4.7.6",
-    "thudsystem": "github:thudfactor/thudsystem#3a6f56c838bd8723089570f51f18a80bb5d07edd",
+    "thudsystem": "github:thudfactor/thudsystem#08427628c957c3f166194e30701bedf29d1050a2",
     "typescript": "^5.9.3",
     "vite": "^8.3.4",
     "vitest": "^5.0.4"
