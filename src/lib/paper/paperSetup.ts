@@ -69,6 +69,9 @@ export function createNotanCanvas(canvas: HTMLCanvasElement): NotanCanvas {
   let drawSnap: PaperItem | undefined;
   let currentOps: readonly CutOp[] = [];
 
+  // Every function below that creates items activates the scope first, because an
+  // export leaves another one active. See pathFromRect in geometry/engine.ts.
+
   function bringOverlayForward(): void {
     previewStroke?.bringToFront();
     previewRegion?.bringToFront();
@@ -95,6 +98,7 @@ export function createNotanCanvas(canvas: HTMLCanvasElement): NotanCanvas {
   }
 
   function setScene(ops: readonly CutOp[], seamVisible: boolean): void {
+    scope.activate();
     currentOps = ops;
 
     silhouette?.remove();
@@ -121,6 +125,7 @@ export function createNotanCanvas(canvas: HTMLCanvasElement): NotanCanvas {
   }
 
   function setLiveStroke(points: readonly Pt[]): void {
+    scope.activate();
     drop(previewStroke);
     previewStroke = undefined;
     if (points.length < 2) return;
@@ -136,6 +141,7 @@ export function createNotanCanvas(canvas: HTMLCanvasElement): NotanCanvas {
   }
 
   function showPreviewRegion(region: readonly Pt[], snapPoints: readonly Pt[]): void {
+    scope.activate();
     drop(previewStroke);
     drop(previewRegion);
     drop(snapDots);
@@ -189,6 +195,7 @@ export function createNotanCanvas(canvas: HTMLCanvasElement): NotanCanvas {
   }
 
   function setHover(edge: Edge | null, mirroredRegion: readonly Pt[] | null): void {
+    scope.activate();
     clearHover();
     if (!edge) {
       bringOverlayForward();
@@ -230,6 +237,7 @@ export function createNotanCanvas(canvas: HTMLCanvasElement): NotanCanvas {
   }
 
   function updateDrawSnap(point: Pt, radius: number): void {
+    scope.activate();
     clearDrawSnap();
     if (!silhouette || radius <= 0) return;
 

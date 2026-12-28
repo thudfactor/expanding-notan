@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { buildSilhouette, createHeadlessScope } from '../geometry/engine';
+import { closeRegion } from '../geometry/tracing';
 import type { CutOp } from '../geometry/types';
 import { DEFAULT_EXPORT, buildExportScene, exportFilename } from './exporter';
 
@@ -38,6 +40,27 @@ describe('buildExportScene', () => {
       'seam',
       'seam',
     ]);
+  });
+});
+
+describe('drawing after an export', () => {
+  const live = createHeadlessScope();
+  const silhouette = buildSilhouette(live, []);
+  const exportOnce = () => buildExportScene([], DEFAULT_EXPORT).project.remove();
+
+  it('can still build the artwork', () => {
+    exportOnce();
+    expect(buildSilhouette(live, [op('a', 'right')]).project).toBe(live.project);
+  });
+
+  it('can still close a cut', () => {
+    exportOnce();
+    const stroke = [
+      { x: 640, y: 360 },
+      { x: 560, y: 440 },
+      { x: 640, y: 520 },
+    ];
+    expect(closeRegion(live, stroke, silhouette)).toBeTruthy();
   });
 });
 
