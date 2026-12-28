@@ -17,11 +17,19 @@ export function createHeadlessScope(): PaperScope {
   return scope;
 }
 
+/**
+ * Paper.js creates every item in whichever scope is active, even with
+ * `new scope.Path()`, and creating a scope makes it the active one. So an export
+ * leaves its own, removed project active. Code that creates items activates its
+ * scope first.
+ */
 function pathFromRect(scope: PaperScope, rect: Rect): PaperPathItem {
+  scope.activate();
   return new scope.Path.Rectangle(rect);
 }
 
 export function pathFromPoints(scope: PaperScope, points: readonly Pt[]): PaperPathItem {
+  scope.activate();
   const path = new scope.Path(points.map((p) => [p.x, p.y]));
   path.closed = true;
   return path;

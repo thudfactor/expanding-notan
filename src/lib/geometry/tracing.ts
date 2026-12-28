@@ -302,6 +302,7 @@ function resolveEndpoints(
   silhouette: PaperPathItem,
   options: ClosureOptions,
 ): Endpoints | null {
+  scope.activate();
   const stroke = new scope.Path(points.map((point) => [point.x, point.y]));
   const crossings = stroke.getIntersections(silhouette).sort((a, b) => a.offset - b.offset);
 
