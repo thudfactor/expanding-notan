@@ -62,8 +62,19 @@
     <label class="check"><input type="checkbox" bind:checked={includeSeams} /> Include seam lines</label>
 
     <div class="actions">
-      <button type="button" class="btn btn--lg" onclick={() => (open = false)}>Cancel</button>
-      <button type="submit" class="btn btn--lg btn--primary" disabled={busy}>{busy ? 'Exporting…' : 'Export'}</button>
+      <!-- Always present, so that a change to it is announced. -->
+      <p class="status" role="status">{busy ? 'Exporting…' : ''}</p>
+      <button type="button" class="thud-button" data-size="small" onclick={() => (open = false)}>Cancel</button>
+      <button
+        type="submit"
+        class="thud-button"
+        data-variant="primary"
+        data-size="small"
+        aria-disabled={busy}
+        data-state={busy ? 'busy' : undefined}
+      >
+        Export
+      </button>
     </div>
   </form>
 </dialog>
@@ -91,6 +102,11 @@
   label {
     margin-right: 0.875rem;
     font-size: 0.875rem;
+  }
+
+  .status {
+    margin: auto auto auto 0;
+    color: var(--thud-foreground-muted);
   }
 
   .check {

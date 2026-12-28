@@ -64,7 +64,9 @@
   {#each directions as direction (direction.edge)}
     <button
       type="button"
-      class="btn btn--primary"
+      class="thud-button"
+      data-variant="primary"
+      data-size="small"
       disabled={isDisabled(direction.edge)}
       aria-label={`Reflect across the ${direction.label.toLowerCase()} edge`}
       onclick={() => onreflect(direction.edge)}
@@ -78,7 +80,8 @@
   {/each}
   <button
     type="button"
-    class="btn btn--ghost"
+    class="thud-button"
+    data-size="small"
     onmouseenter={() => onhover(null)}
     onfocus={() => onhover(null)}
     onclick={onholeonly}
@@ -87,7 +90,8 @@
   </button>
   <button
     type="button"
-    class="btn btn--ghost"
+    class="thud-button"
+    data-size="small"
     onmouseenter={() => onhover(null)}
     onfocus={() => onhover(null)}
     onclick={oncancel}
@@ -106,8 +110,12 @@
     bottom: 1rem;
     left: 50%;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 0.375rem;
+    width: max-content;
+    max-width: calc(100% - 1rem);
     padding: var(--bar-padding);
     transform: translateX(-50%);
     border-radius: var(--bar-radius);
@@ -117,7 +125,7 @@
   }
 
   /* The buttons follow the bar's corners. */
-  .commitbar .btn {
+  .commitbar .thud-button {
     border-radius: max(0px, var(--bar-radius) - var(--bar-padding) - var(--bar-border));
   }
 
@@ -183,7 +191,7 @@
   }
 
   .piece__option input:focus-visible + .piece__face {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--thud-accent-1);
     outline-offset: 1px;
   }
 </style>
