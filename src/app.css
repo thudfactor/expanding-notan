@@ -1,8 +1,7 @@
 /* Buttons, corner radii, border colors and muted text come from the shared design
    system, thudsystem. The other colors, type and spacing here are still this app's
    own. */
-@import 'thudsystem/tokens.css';
-@import 'thudsystem/button.css';
+@import 'thudsystem/thudsystem.css';
 
 :root {
   color-scheme: light;
